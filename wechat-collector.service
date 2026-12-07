@@ -1,0 +1,22 @@
+[Unit]
+Description=WeChat Group Message Collector V2.1
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__HOME__/wechat-collector
+EnvironmentFile=__HOME__/wechat-collector/collector.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -u __HOME__/wechat-collector/wechat_collector_v21.py --db __HOME__/wechat-collector/data/wechat_live.db --interval 15 --scroll-steps 1 --backfill-pages 10 --group "群名A" --group "群名B"
+Restart=always
+RestartSec=15
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=Sync WeChat to Google Sheets every five minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=5min
+AccuracySec=10s
+Unit=wechat-google-sync.service
+
+[Install]
+WantedBy=timers.target

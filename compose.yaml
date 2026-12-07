@@ -1,0 +1,16 @@
+services:
+  wechat:
+    image: ghcr.io/nickrunning/wechat-selkies:minimal
+    container_name: wechat
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - ./config:/config
+    environment:
+      PUID: ${PUID:?Set PUID}
+      PGID: ${PGID:?Set PGID}
+      CUSTOM_USER: ${CUSTOM_USER:-admin}
+      PASSWORD: ${PASSWORD:?Set PASSWORD}
+      TZ: ${TZ:-America/Toronto}
+    shm_size: 1gb

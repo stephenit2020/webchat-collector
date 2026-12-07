@@ -1,0 +1,15 @@
+[Unit]
+Description=Export WeChat SQLite messages to Google Sheets
+After=network-online.target wechat-collector.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=__USER__
+WorkingDirectory=__HOME__/wechat-collector
+EnvironmentFile=__HOME__/wechat-collector/google.env
+ExecStart=__HOME__/wechat-collector/.venv/bin/python __HOME__/wechat-collector/google_sync.py
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+TimeoutStartSec=300
