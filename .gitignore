@@ -1,0 +1,39 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.env
+!*.env.example
+*.json
+!tests/fixtures/*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.source.json
+# Private data and outputs
+/data/
+/config/
+/wechat-server/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+*.zip
+*.bak
+*.backup
+# Python / tools
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
