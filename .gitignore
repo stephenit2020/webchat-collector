@@ -37,3 +37,7 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# OCR screenshots and local test output
+/ocr-test/
+/ocr-images/

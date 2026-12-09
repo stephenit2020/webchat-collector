@@ -6,6 +6,14 @@ Self-hosted WeChat group message collection and AI-powered daily digests for Ras
 
 **Public preview — v0.1.0.** Collector V2.1. Not affiliated with Tencent, Google or OpenAI. This is not an official WeChat API client.
 
+## New: Collector V2.2A OCR beta
+
+The original V2.1 setup below remains available. V2.1.1 adds bounded recovery after repeated verified gaps; uncertain snapshots remain local. V2.2A adds optional image capture via the Pelorus preview window, a separate Tesseract OCR worker, SHA256 screenshot deduplication and an independent Image_OCR sheet joined by message_id.
+
+See [OCR upgrade and rollback guide (Chinese)](UPGRADE_V22A_CN.md). Install Tesseract with Simplified Chinese and English language packs. Enable capture using `wechat_collector_v22a.py --ocr` with your existing group and database arguments. Configure the OCR service template and optional `google_sync_v22a.py`. Run `python3 -m unittest -v test_v22a` for the six local OCR tests.
+
+This beta does not guarantee complete image capture: only newly inserted, fully visible and reliably matched images are attempted. Screenshots remain local; OCR text and metadata can be synchronized to a private sheet. Automatic retention is not implemented. The existing PDF guides cover V2.1, not the OCR beta.
+
 ## Architecture
 
 ```mermaid

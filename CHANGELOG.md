@@ -1,5 +1,18 @@
 # Changelog
 
+## Collector V2.2A — OCR beta
+
+- Add optional Pelorus preview capture and local Tesseract OCR worker.
+- Store OCR status, confidence, text and screenshot hash against original message IDs.
+- Refresh independent Image_OCR worksheet including delayed OCR results.
+- Include six synthetic regression tests, service template, upgrade and rollback guide.
+- Known limits: screenshot-based, bounded visible-image capture; no historical backfill or automatic retention; image placeholders can still be ambiguous.
+
+## Collector V2.1.1
+
+- Recover from repeated verified anchor failures by establishing a new checkpoint; retain uncertain snapshots locally.
+- Add recovery state and event tables and configurable recovery threshold.
+
 ## v0.1.0 — Public preview
 
 - Package Collector V2.1, optional SQLite-to-Sheets sync, Docker and systemd templates, Chinese PDF guides and optional ChatGPT task prompt.

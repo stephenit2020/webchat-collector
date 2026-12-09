@@ -1,0 +1,17 @@
+[Unit]
+Description=WeChat local OCR worker (V2.2A)
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__HOME__/wechat-collector
+ExecStart=/usr/bin/python3 -u __HOME__/wechat-collector/ocr_worker.py --db __HOME__/wechat-collector/data/wechat_live.db --lang chi_sim+eng
+Restart=always
+RestartSec=10
+Nice=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

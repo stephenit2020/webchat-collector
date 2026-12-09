@@ -6,6 +6,12 @@
 
 **公开预览版 v0.1.0（Collector V2.1）**。非腾讯官方项目，不提供官方微信接口，不破解微信数据库，不发送微信群消息。
 
+## 新增：Collector V2.2A OCR Beta
+
+V2.1.1 增加重复锚点失败后的恢复机制，保留不确定快照。V2.2A 可选启用图片预览截图、本地 Tesseract 中英文 OCR、独立 Worker、SHA256 去重，并将识别文字及状态同步至 Image_OCR 工作表。原有 Messages 保持不变。
+
+详见 [OCR 升级及回滚指南](UPGRADE_V22A_CN.md)。运行 `python3 -m unittest -v test_v22a` 可执行六项本地测试。原 PDF 指南仍适用于 V2.1 基础部署；OCR 仅捕获能够可靠关联的新可见图片，暂不清理历史数据。原图不上传云端。
+
 ## 工作原理
 
 ```mermaid
