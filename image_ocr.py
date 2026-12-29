@@ -1,6 +1,7 @@
 """Capture only newly committed image rows that can be mapped to the newest view."""
 import base64, hashlib, logging, os, time
 from pathlib import Path
+from retention_v22b import locked
 from wechat_collector_v211 import items, lists, messages, now
 LOG=logging.getLogger('wechat-collector')
 
@@ -73,8 +74,11 @@ def capture_new(api,db,group,current,newest,inserted,status,folder,offset,limit)
                 mark(db,mid,'not_captured','Image row not fully visible'); continue
             raw=capture_one(api,group,wid,b,offset)
             digest=hashlib.sha256(raw).hexdigest(); path=folder/(digest+'.png')
-            if not path.exists():
-                temp=path.with_suffix('.tmp'); temp.write_bytes(raw); os.replace(temp,path)
-            mark(db,mid,'queued',digest=digest,path=path.resolve()); LOG.info('%s: OCR queued message_id=%d',group,mid)
+            with locked(folder/'.retention.lock'):
+                if not path.exists():
+                    temp=path.with_suffix('.tmp'); temp.write_bytes(raw); os.replace(temp,path)
+                mark(db,mid,'queued',digest=digest,path=path.resolve())
+            LOG.info('%s: OCR queued message_id=%d',group,mid)
         except Exception as exc:
             mark(db,mid,'capture_failed',str(exc)); LOG.warning('%s: OCR capture stopped: %s',group,exc); break
+
