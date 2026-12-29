@@ -1,5 +1,7 @@
 # 微信群 AI 信息简报
 
+**V2.2B Beta：** 新增可选 48 小时滚动清理；详细见 [V2.2B 升级指南](UPGRADE_V22B_CN.md)。必须先备份、迁移、dry-run，再显式开启清理。
+
 [English](README.md) · [安装部署指南（PDF）](Setup_Guide_CN.pdf) · [日常使用指南（PDF）](User_Guide_CN.pdf)
 
 基于 Raspberry Pi、Docker、Python、SQLite、Google Sheets 和 ChatGPT 的自托管微信群信息采集与自动简报工具。
@@ -58,3 +60,4 @@ python3 -m unittest discover -s tests -v
 只处理有权采集且获得适当同意的群聊；遵守当地法律及平台条款。云端同步和 AI 分析会将聊天数据传出 Pi，不得未经授权上传或转发单位内部、私人或敏感资料。不要提交数据库、微信配置目录、密码、JSON 密钥、真实群名或日志。详见 [SECURITY.md](SECURITY.md)。
 
 感谢上游 [wechat-selkies](https://github.com/nickrunning/wechat-selkies) 提供微信容器及 Pelorus API；本仓库不包含其容器镜像或微信客户端。参见 [第三方声明](THIRD_PARTY_NOTICES.md) 与 [MIT License](LICENSE)。
+
